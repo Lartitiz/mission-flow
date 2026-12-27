@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
 import { decode } from "https://deno.land/std@0.168.0/encoding/base64.ts";
+import { prepareClientUpload } from "../_shared/client-upload.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -14,7 +15,7 @@ serve(async (req) => {
   }
 
   try {
-    const { token, file_name, file_size, file_base64, content_type, storage_path } = await req.json();
+    const { token, file_name, file_size, file_base64, content_type, storage_path, prepare } = await req.json();
 
     if (!token || typeof token !== "string") {
       return new Response(JSON.stringify({ error: "Token requis" }), {
@@ -51,6 +52,14 @@ serve(async (req) => {
     if (!file_name) {
       return new Response(JSON.stringify({ error: "file_name requis" }), {
         status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // Étape 1 du dépôt : délivrer l'autorisation d'envoi, rien n'est enregistré.
+    if (prepare === true) {
+      const prepared = await prepareClientUpload(supabase, `${mission.id}/uploads`, String(file_name));
+      return new Response(JSON.stringify(prepared), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
