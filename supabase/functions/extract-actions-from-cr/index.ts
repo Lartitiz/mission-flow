@@ -102,7 +102,9 @@ type HistoryContext = { historyText: string; rejected: { task: string; assignee?
 // journal, suggestions déjà écartées) pour que l'IA ne ressorte pas des pistes
 // abandonnées. En cas d'erreur, on continue sans : l'extraction reste possible.
 async function loadHistory(
-  supabase: ReturnType<typeof createClient>,
+  // Deno résout les types génériques de createClient différemment selon l'appelant,
+  // ce qui rend incompatibles deux clients pourtant identiques : on reste untyped ici.
+  supabase: any,
   missionId: string,
   currentSessionId: string | null,
 ): Promise<HistoryContext> {
