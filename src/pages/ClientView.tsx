@@ -358,10 +358,19 @@ const ClientView = () => {
     }
 
     try {
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-      const path = `${data!.mission.id}/actions/${actionId}/${Date.now()}_${safeName}`;
+      // Le serveur vérifie le lien puis autorise l'envoi de CE fichier : le
+      // navigateur n'a aucun droit d'écriture direct sur le stockage.
+      const { data: prepared, error: prepareError } = await supabase.functions.invoke('update-client-action', {
+        body: { token, action_id: actionId, file_name: file.name, prepare: true },
+      });
+      if (prepareError || !prepared?.upload_token) {
+        console.error('Upload prepare error:', prepareError || prepared?.error);
+        toast({ title: "Erreur d'envoi", description: storageErrorMessage(undefined), variant: 'destructive' });
+        return;
+      }
+      const path: string = prepared.storage_path;
 
-      const { error: uploadError } = await supabase.storage.from('mission-files').upload(path, file, {
+      const { error: uploadError } = await supabase.storage.from('mission-files').uploadToSignedUrl(path, prepared.upload_token, file, {
         contentType: contentTypeFor(file.name, file.type),
       });
 
@@ -399,10 +408,19 @@ const ClientView = () => {
     }
 
     try {
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-      const path = `${data!.mission.id}/uploads/${Date.now()}_${safeName}`;
+      // Le serveur vérifie le lien puis autorise l'envoi de CE fichier : le
+      // navigateur n'a aucun droit d'écriture direct sur le stockage.
+      const { data: prepared, error: prepareError } = await supabase.functions.invoke('upload-client-file', {
+        body: { token, file_name: file.name, prepare: true },
+      });
+      if (prepareError || !prepared?.upload_token) {
+        console.error('Upload prepare error:', prepareError || prepared?.error);
+        toast({ title: "Erreur d'envoi", description: storageErrorMessage(undefined), variant: 'destructive' });
+        return;
+      }
+      const path: string = prepared.storage_path;
 
-      const { error: uploadError } = await supabase.storage.from('mission-files').upload(path, file, {
+      const { error: uploadError } = await supabase.storage.from('mission-files').uploadToSignedUrl(path, prepared.upload_token, file, {
         contentType: contentTypeFor(file.name, file.type),
       });
 
