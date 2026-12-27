@@ -65,12 +65,12 @@ export const SALES_SCRIPTS: SalesScript[] = [
   {
     title: 'Pitch Binôme',
     content:
-      "Ce que je peux te proposer, c'est l'accompagnement Ta Binôme de Com' : 6 mois où on construit et on applique ensemble ta stratégie de communication. Mois 1-2 : je construis ton plan de com' sur mesure. Mois 3-6 : on applique ensemble avec une visio de 2h par mois + WhatsApp jours ouvrés. 325 € HT/mois pendant 6 mois.",
+      "Ce que je peux te proposer, c'est l'accompagnement Ta Binôme de Com' : 6 mois où on construit et on applique ensemble ta stratégie de communication. Mois 1-2 : je construis ton plan de com' sur mesure. Mois 3-6 : on applique ensemble avec une visio de 2h par mois + WhatsApp jours ouvrés. 375 € HT/mois pendant 6 mois.",
   },
   {
     title: 'Pitch Agency',
     content:
-      "Pour une structure comme la vôtre, ce que je propose c'est un pilotage complet de votre communication. Je fais pour vous : stratégie, contenus, réseaux sociaux, site, emailing. Vous validez les grandes lignes, je m'occupe du reste. Entre 1 500€ et 20 000€ selon l'ampleur. Je vous envoie une proposition sur mesure.",
+      "Pour une structure comme la vôtre, ce que je propose c'est un pilotage complet de votre communication. Je fais pour vous : stratégie, contenus, réseaux sociaux, site, emailing. Vous validez les grandes lignes, je m'occupe du reste. À partir de 2 500 € HT, et jusqu'à environ 20 000 € selon l'ampleur. Je vous envoie une proposition sur mesure.",
   },
   {
     title: 'Gestion des objections',

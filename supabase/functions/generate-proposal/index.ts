@@ -124,8 +124,8 @@ SECTION 6 — "Investissement"
 Tableau markdown clair :
 | Format | Montant |
 |---|---|
-| **Ta Binôme de Com' — 6 mois** | **325 € HT/mois × 6 = 1 950 € HT** |
-| Paiement mensuel par prélèvement | *TVA 20 % en sus, soit 390 € TTC/mois* |
+| **Ta Binôme de Com' — 6 mois** | **375 € HT/mois × 6 = 2 250 € HT** |
+| Paiement mensuel par prélèvement | *TVA 20 % en sus, soit 450 € TTC/mois* |
 
 (Adapte si Agency, ENSCO ou autre format selon le mission_type.)
 
