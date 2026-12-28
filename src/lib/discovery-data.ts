@@ -70,7 +70,7 @@ export const SALES_SCRIPTS: SalesScript[] = [
   {
     title: 'Pitch Agency',
     content:
-      "Pour une structure comme la vôtre, ce que je propose c'est un pilotage complet de votre communication. Je fais pour vous : stratégie, contenus, réseaux sociaux, site, emailing. Vous validez les grandes lignes, je m'occupe du reste. À partir de 2 500 € HT, et jusqu'à environ 20 000 € selon l'ampleur. Je vous envoie une proposition sur mesure.",
+      "Pour une structure comme la vôtre, ce que je propose c'est un pilotage complet de votre communication. Je fais pour vous : stratégie, contenus, réseaux sociaux, site, emailing. Vous validez les grandes lignes, je m'occupe du reste. À partir de 3 500 € HT, et jusqu'à environ 20 000 € selon l'ampleur. Je vous envoie une proposition sur mesure.",
   },
   {
     title: 'Gestion des objections',
